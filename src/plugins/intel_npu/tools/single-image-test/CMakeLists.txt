@@ -65,6 +65,15 @@ endif()
 target_include_directories(${TARGET_NAME} SYSTEM PRIVATE ${OpenCV_INCLUDE_DIRS})
 
 #
+# Tests (unit + functional), see tests/README.md
+#
+
+option(ENABLE_INTEL_NPU_SIT_TESTS "Build single-image-test unit and functional tests" ${ENABLE_TESTS})
+if(ENABLE_INTEL_NPU_SIT_TESTS)
+    add_subdirectory(tests)
+endif()
+
+#
 # Install
 #
 
