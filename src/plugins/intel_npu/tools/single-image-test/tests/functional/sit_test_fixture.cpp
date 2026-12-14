@@ -163,9 +163,10 @@ std::vector<float> SitFuncTest::readFloats(const fs::path& file) const {
 }
 
 std::vector<std::string> SitFuncTest::cpuArgs(const fs::path& model, const fs::path& input) const {
-    return {"--network",  model.string(), "--input", input.string(), "--device", "CPU",
-            "--ip",       "FP32",         "--op",    "FP32",         "--img_as_bin",
-            "--img_bin_precision", "FP32"};
+    // File names only: SIT runs inside workDir(), and it names its dumps after --network. With a directory in the
+    // path SIT keeps the separator, which turns into a leading '_' (e.g. "_sigmoid_ref_out_0_case_0.blob").
+    return {"--network", model.filename().string(), "--input", input.filename().string(),
+            "--device",  "CPU", "--ip", "FP32", "--op", "FP32", "--img_as_bin", "--img_bin_precision", "FP32"};
 }
 
 }  // namespace sit_test

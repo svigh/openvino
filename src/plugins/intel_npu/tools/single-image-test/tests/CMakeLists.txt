@@ -13,6 +13,9 @@ if(NOT TARGET gtest_main)
     add_subdirectory("${OpenVINO_SOURCE_DIR}/thirdparty/gtest" "${CMAKE_CURRENT_BINARY_DIR}/gtest" EXCLUDE_FROM_ALL)
 endif()
 
+# Register the tests with CTest even when ENABLE_TESTS=OFF (OpenVINO only enables testing for full test builds).
+enable_testing()
+
 set(OV_NPU_SIT_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_subdirectory(unit)
